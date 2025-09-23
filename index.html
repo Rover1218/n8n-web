@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Chatbot Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="header-text">
+                    <h2>n8n Assistant</h2>
+                    <span class="status" id="status">Online</span>
+                </div>
+                <div class="settings-btn" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-content">
+                <h3>Configuration</h3>
+                <div class="setting-group">
+                    <label for="n8nUrl">n8n Webhook URL:</label>
+                    <input type="url" id="n8nUrl" placeholder="https://your-ngrok-url.ngrok.io/webhook/chatbot" />
+                </div>
+                <div class="setting-group">
+                    <label for="apiKey">API Key (optional):</label>
+                    <input type="password" id="apiKey" placeholder="Your n8n API key" />
+                </div>
+                <div class="setting-actions">
+                    <button onclick="saveSettings()" class="save-btn">Save Settings</button>
+                    <button onclick="testConnection()" class="test-btn">Test Connection</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm your n8n assistant. How can I help you today?</p>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Type your message..."
+                    onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="sendQuickMessage('Help')">Help</button>
+                <button class="quick-btn" onclick="sendQuickMessage('Status')">Status</button>
+                <button class="quick-btn" onclick="sendQuickMessage('Clear')">Clear Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
